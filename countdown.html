@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 新年倒计时</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at top, #7c2d12, #111827 55%, #020617);
+      text-align: center;
+    }
+    main { width: min(820px, 100%); }
+    .badge { color: #fbbf24; font-weight: 700; letter-spacing: .12em; }
+    h1 { font-size: clamp(42px, 8vw, 76px); margin: 16px 0 12px; }
+    p { color: #cbd5e1; font-size: 18px; line-height: 1.8; }
+    .timer {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 36px 0;
+    }
+    .unit {
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px; padding: 24px 8px; backdrop-filter: blur(12px);
+    }
+    .number { display: block; font-size: clamp(36px, 8vw, 68px); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .label { color: #94a3b8; margin-top: 6px; display: block; }
+    a { color: #fbbf24; font-weight: 700; text-decoration: none; }
+    @media (max-width: 560px) { .timer { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">HELLO 2027</div>
+    <h1>新年倒计时 🎆</h1>
+    <p id="message">距离 2027 年 1 月 1 日零点还有：</p>
+
+    <section class="timer" aria-label="倒计时">
+      <div class="unit"><span class="number" id="days">--</span><span class="label">天</span></div>
+      <div class="unit"><span class="number" id="hours">--</span><span class="label">小时</span></div>
+      <div class="unit"><span class="number" id="minutes">--</span><span class="label">分钟</span></div>
+      <div class="unit"><span class="number" id="seconds">--</span><span class="label">秒</span></div>
+    </section>
+
+    <p>愿新的一年，所愿皆有回响。</p>
+    <a href="./">← 回到我的个人主页</a>
+  </main>
+
+  <script>
+    // JavaScript 负责“动起来”：每秒重新计算一次剩余时间。
+    const target = new Date('2027-01-01T00:00:00+08:00');
+
+    function pad(number) {
+      return String(number).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const difference = target - now;
+
+      if (difference <= 0) {
+        document.getElementById('message').textContent = '2027 年已经到来，新年快乐！🎉';
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const totalSeconds = Math.floor(difference / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('days').textContent = pad(days);
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
