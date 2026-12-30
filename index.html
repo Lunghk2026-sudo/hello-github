@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunghk2026-sudo 的个人主页</title>
+  <!-- CSS 负责样式：颜色、大小、间距都在这里 -->
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at top left, #334155, #0f172a 55%, #020617);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(760px, 100%);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 56px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.05; margin: 20px 0 16px; }
+    h2 { margin-top: 36px; font-size: 22px; }
+    p, li { color: #cbd5e1; font-size: 17px; line-height: 1.8; }
+    ul { padding-left: 22px; }
+    .goals { list-style: none; padding: 0; display: grid; gap: 12px; }
+    .goals li {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    a.button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    footer { margin-top: 36px; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <!-- HTML 负责内容：标题、段落、列表都在这里 -->
+  <main>
+    <span class="badge">2026.12.30 · 我的第一个网页</span>
+    <h1>你好，我是<br>Lunghk2026-sudo 👋</h1>
+    <p>我目前不会编程，正在从零开始学习。这个主页是我的第一个作品，我会把学习过程和做出的小工具慢慢放到这里。</p>
+
+    <h2>我正在学什么</h2>
+    <ul>
+      <li>GitHub 的基本用法</li>
+      <li>用 HTML 做网页内容</li>
+      <li>用 CSS 让网页变得好看</li>
+    </ul>
+
+    <h2>2027 年的小目标</h2>
+    <ul class="goals">
+      <li>☐ 完善这个个人主页</li>
+      <li>☐ 完成第一个小工具</li>
+      <li>☐ 持续记录学习过程</li>
+    </ul>
+
+    <a class="button" href="https://github.com/Lunghk2026-sudo/hello-github">查看我的 GitHub 仓库</a>
+    <footer>从零开始，先完成，再慢慢变好。</footer>
+  </main>
+</body>
+</html>
